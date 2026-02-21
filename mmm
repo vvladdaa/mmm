@@ -1,0 +1,87 @@
+//1
+function getMin(a, b) {
+    return a < b ? a : b;
+}
+console.log(getMin(3, 7));
+
+//2
+function power(num, exp) {
+    return Math.pow(num, exp);
+}
+console.log(power(2, 8));
+
+//3
+function calculate(a, b, sign) {
+    if (sign == '+') return a + b;
+    if (sign == '-') return a - b;
+    if (sign == '*') return a * b;
+    if (sign == '/') return b !== 0 ? a / b : 'Ділення на 0';
+}
+console.log(calculate(10, 5, '/'));
+
+//4
+function isPrime(num) {
+    if (num < 2) return false;
+    for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i == 0) return false;
+    }
+    return true;
+}
+console.log(isPrime(17));
+
+//5
+function multiplicationTable(num) {
+    for (let i = 1; i <= 10; i++) {
+        console.log(`${num} x ${i} = ${num * i}`);
+    }
+}
+for (let i = 2; i <= 9; i++) {
+    multiplicationTable(i);
+}
+
+//6
+function remainder(a, b) {
+    return a - b * Math.trunc(a / b);
+}
+console.log(remainder(17, 5));
+
+//7
+function sumNumbers(a, b = 0, c = 0, d = 0, e = 0) {
+    return a + b + c + d + e;
+}
+console.log(sumNumbers(1, 2, 3));
+
+//8
+function getMax(a, b = -Infinity, c = -Infinity, d = -Infinity, e = -Infinity) {
+    return Math.max(a, b, c, d, e);
+}
+console.log(getMax(3, 7, 1, 9, 2));
+
+//9
+function printEvenOrOdd(start, end, isEven) {
+    for (let i = start; i <= end; i++) {
+        if (isEven && i % 2 == 0) console.log(i);
+        if (!isEven && i % 2 !== 0) console.log(i);
+    }
+}
+printEvenOrOdd(1, 20, true);
+
+//10
+function isLeapYear(year) {
+    return (year % 4 == 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+function nextDay(day, month, year) {
+    const daysInMonth = [0, 31, isLeapYear(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    
+    day++;
+    if (day > daysInMonth[month]) {
+        day = 1;
+        month++;
+        if (month > 12) {
+            month = 1;
+            year++;
+        }
+    }
+    
+}
